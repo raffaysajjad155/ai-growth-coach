@@ -65,10 +65,10 @@ def call_ollama(prompt: str) -> str:
             "Content-Type": "application/json"
         },
         json={
-            "model": "llama-3.1-8b-instant",
-            "messages": [{"role": "user", "content": prompt}],
-            "response_format": {"type": "json_object"}
-        }
+    "model": "openai/gpt-oss-20b",
+    "messages": [{"role": "user", "content": prompt}],
+    "response_format": {"type": "json_object"}
+}
     )
     return response.json()["choices"][0]["message"]["content"]
 
