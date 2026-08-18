@@ -181,13 +181,13 @@ def get_submissions(member_id: str):
 
 
 class CommentRequest(BaseModel):
-    submission_id: str
+    submission_id: int
     author_id: str
     comment_text: str
 
 
 class VoteRequest(BaseModel):
-    submission_id: str
+    submission_id: int
     voter_id: str
     vote_type: str
 
