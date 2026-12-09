@@ -1,75 +1,20 @@
-# React + TypeScript + Vite
+# AI Growth Coach frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React 18 workspace connects to the AI Growth Coach FastAPI service and uses Supabase for email and password authentication.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node 22.12 or later and open a terminal in the frontend directory.
 
-## React Compiler
+1. Run `npm ci` to install the locked dependencies.
+2. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY` in `.env.local`. Use the project's publishable or anon key. These variables are included in the browser build.
+3. Optionally set `VITE_API_BASE` to your backend URL. It defaults to https://ai-growth-coach.onrender.com.
+4. Run `npm run dev`. Restart Vite after changing environment variables.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Build and deploy
 
-## Expanding the ESLint configuration
+Run `npm run lint -- --max-warnings=0` and `npm run build`. On Vercel select the `frontend` root directory and the Vite preset. The build command is `npm run build` and the output directory is `dist`. Set the same Vite environment variables before building. The API's CORS settings must include the deployed frontend origin.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Interaction notes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+Use the arrow keys, Home, and End to navigate the workspace tabs. In the editor, Tab inserts two spaces. Press Escape followed by Tab to leave the editor. Community vote counts show votes cast in the current browser session. A titled reading recommendation opens a search when the backend does not supply a URL.
