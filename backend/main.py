@@ -55,22 +55,27 @@ Code:
 Respond with ONLY the JSON object, nothing else."""
 
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GEMINI_API_KEY = os.getenv("AIzaSyDZHgG52cI7tAY_EJKfjBDtTBOa0GGMk_4")
+GEMINI_MODEL = "gemini-2.5-flash-lite"
 
 def call_ollama(prompt: str) -> str:
     response = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
         headers={
-            "Authorization": f"Bearer {GROQ_API_KEY}",
+            "x-goog-api-key": AIzaSyDZHgG52cI7tAY_EJKfjBDtTBOa0GGMk_4,
             "Content-Type": "application/json"
         },
         json={
-    "model": "openai/gpt-oss-20b",
-    "messages": [{"role": "user", "content": prompt}],
-    "response_format": {"type": "json_object"}
-}
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseMimeType": "application/json",
+                "maxOutputTokens": 700
+            }
+        },
+        timeout=30
     )
-    return response.json()["choices"][0]["message"]["content"]
+    response.raise_for_status()
+    return response.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def clean_json_text(raw: str) -> str:
@@ -121,7 +126,7 @@ def normalize_keys(data: dict) -> dict:
     return normalized
 
 
-def get_validated_feedback(code: str, language: str, max_retries: int = 3):
+def get_validated_feedback(code: str, language: str, max_retries: int = 1):
     prompt = build_json_prompt(code, language)
     last_raw = None
 
