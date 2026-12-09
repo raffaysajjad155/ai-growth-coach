@@ -55,14 +55,14 @@ Code:
 Respond with ONLY the JSON object, nothing else."""
 
 
-GEMINI_API_KEY = os.getenv("AIzaSyDZHgG52cI7tAY_EJKfjBDtTBOa0GGMk_4")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 GEMINI_MODEL = "gemini-2.5-flash-lite"
 
 def call_ollama(prompt: str) -> str:
     response = requests.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
         headers={
-            "x-goog-api-key": AIzaSyDZHgG52cI7tAY_EJKfjBDtTBOa0GGMk_4,
+            "x-goog-api-key": GEMINI_API_KEY,
             "Content-Type": "application/json"
         },
         json={
