@@ -14,9 +14,15 @@ load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
 app = FastAPI()
 
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://ai-growth-coach-neon.vercel.app"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://ai-growth-coach-neon.vercel.app",
+        "https://ai-growth-coach-1d7k0g762-rafay-code-s.vercel.app",
+    ],
+    allow_origin_regex=r"^https://ai-growth-coach-[a-z0-9-]+\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
